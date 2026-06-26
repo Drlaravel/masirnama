@@ -1,0 +1,113 @@
+@import url("https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Theme tokens ---------- */
+:root {
+  --font-fallback: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --bg: 246 247 249;
+  --surface: 255 255 255;
+  --elevated: 255 255 255;
+  --border: 229 231 238;
+  --ink: 28 32 48;
+  --muted: 91 97 115;
+  --faint: 148 154 170;
+  --brand: 79 70 229;
+  --brand-weak: 238 240 255;
+
+  /* node type accents (light) */
+  --t-start: 22 163 74;
+  --t-end: 100 116 139;
+  --t-screen: 71 85 105;
+  --t-action: 14 165 233;
+  --t-question: 124 58 237;
+  --t-success: 5 150 105;
+  --t-error: 220 38 38;
+  --t-api: 139 92 246;
+  --t-database: 13 148 136;
+  --t-event: 217 119 6;
+  --t-wait: 100 116 139;
+  --t-notification: 234 88 12;
+  --t-payment: 202 138 4;
+  --t-external: 71 85 105;
+  --t-note: 202 138 4;
+}
+
+.dark {
+  --bg: 15 17 23;
+  --surface: 22 25 33;
+  --elevated: 28 32 42;
+  --border: 42 47 60;
+  --ink: 233 236 244;
+  --muted: 160 167 182;
+  --faint: 110 117 134;
+  --brand: 129 124 255;
+  --brand-weak: 38 38 64;
+
+  --t-start: 52 211 153;
+  --t-end: 148 163 184;
+  --t-screen: 148 163 184;
+  --t-action: 56 189 248;
+  --t-question: 167 139 250;
+  --t-success: 52 211 153;
+  --t-error: 248 113 113;
+  --t-api: 167 139 250;
+  --t-database: 45 212 191;
+  --t-event: 251 191 36;
+  --t-wait: 148 163 184;
+  --t-notification: 251 146 60;
+  --t-payment: 250 204 21;
+  --t-external: 148 163 184;
+  --t-note: 250 204 21;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: rgb(var(--bg));
+  color: rgb(var(--ink));
+  font-family: Vazirmatn, var(--font-fallback);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgb(var(--border)); border-radius: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* Focus ring for accessibility */
+:focus-visible { outline: 2px solid rgb(var(--brand)); outline-offset: 2px; }
+
+/* React Flow theming */
+.react-flow { background: rgb(var(--bg)); }
+.react-flow__attribution { display: none; }
+.react-flow__controls { box-shadow: 0 4px 16px rgb(0 0 0 / 0.12); border-radius: 10px; overflow: hidden; }
+.react-flow__controls-button {
+  background: rgb(var(--surface));
+  border-bottom: 1px solid rgb(var(--border));
+  color: rgb(var(--ink));
+}
+.react-flow__minimap { border-radius: 10px; overflow: hidden; }
+.react-flow__edge-text { fill: rgb(var(--ink)); font-family: Vazirmatn, var(--font-fallback); font-size: 11px; }
+.react-flow__edge-textbg { fill: rgb(var(--surface)); }
+
+/* Editor: keep code LTR-aware but allow RTL text */
+.cm-editor { height: 100%; font-size: 14px; }
+.cm-editor .cm-content { font-family: Vazirmatn, var(--font-fallback); }
+.cm-editor.cm-focused { outline: none; }
+
+/* Utility: subtle panel */
+.panel { background: rgb(var(--surface)); border: 1px solid rgb(var(--border)); }
+.hairline { border-color: rgb(var(--border)); }
+
+/* Animations */
+@keyframes pop { from { transform: scale(.96); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.animate-pop { animation: pop .12s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
